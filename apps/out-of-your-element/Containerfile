@@ -1,12 +1,11 @@
-# entrypoint.sh (vendored from melody's oci-images, patched for read-only
-# root filesystems) is copied into the upstream source checkout by build.sh
-# before building, because the build context is the cloned source tree.
 FROM node:alpine AS builder
 
 ENV NODE_ENV=production
 WORKDIR /usr/src/app
-COPY --chown=node:node . .
-RUN apk add --no-cache python3 make build-base \
+ARG VERSION
+RUN apk add --no-cache curl python3 make build-base \
+  && curl -fsSL "https://git.shork.ch/mirrors/out-of-your-element/archive/${VERSION}.tar.gz" \
+    | tar xzf - -C /usr/src/app --strip-components=1 \
   && npm ci
 
 FROM node:alpine AS runner
