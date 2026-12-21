@@ -21,6 +21,5 @@ ENV CADDY_ADMIN=off \
     XDG_DATA_HOME=/tmp \
     XDG_CONFIG_HOME=/tmp \
     HOME=/tmp
-LABEL org.opencontainers.image.source="https://github.com/fhoekstra/containers" \
-      org.opencontainers.image.description="kubes.cloud user instructions site"
+LABEL org.opencontainers.image.description="kubes.cloud user instructions site"
 CMD ["caddy", "file-server", "--listen", ":8080", "--root", "/srv"]
