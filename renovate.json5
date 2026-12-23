@@ -3,7 +3,6 @@
   extends: [
     "config:recommended",
     "docker:enableMajor",
-    "docker:pinDigests",
     "helpers:pinGitHubActionDigests",
     ":automergeBranch",
     ":dependencyDashboard",
@@ -40,7 +39,7 @@
       additionalBranchPrefix: "{{parentDir}}-",
       commitMessageExtra: "( {{currentVersion}} → {{newVersion}} )",
       commitMessageTopic: "{{depName}}",
-      matchFileNames: ["**/docker-bake.hcl", "**/Dockerfile"],
+      matchFileNames: ["**/docker-bake.hcl", "**/Containerfile"],
       semanticCommitScope: "{{parentDir}}",
       semanticCommitType: "release",
     },
