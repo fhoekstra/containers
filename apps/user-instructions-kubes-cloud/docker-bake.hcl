@@ -46,6 +46,7 @@ target "image-all" {
   ]
   tags = [
     "${REGISTRY}/${APP}:rolling",
+    "${REGISTRY}/${APP}:latest",
     "${REGISTRY}/${APP}:${BUILD_DATE}",
     "${REGISTRY}/${APP}:${BUILD_DATE}-${substr(GIT_SHA, 0, 7)}"
   ]
