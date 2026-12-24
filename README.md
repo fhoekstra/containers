@@ -1,3 +1,6 @@
+> [!WARNING]
+> The ghcr.io images attached to this repo are no longer being built. Switch to `registry.kubes.cloud/fhoekstra/APP-NAME-HERE` instead.
+
 # Container Images
 
 _A collection of container images for use in kubes.cloud, built automatically by Forgejo Actions._
@@ -12,11 +15,11 @@ This repo contains a collection of container images which are used in the kubes.
 
 ## Available Images
 
-| App | Description |
-| --- | --- |
-| `kubectl-shell` | Minimal Alpine shell with `kubectl` for debugging cluster issues |
-| `out-of-your-element` | [out-of-your-element](https://git.shork.ch/mirrors/out-of-your-element) Matrix bridge for WhatsApp, built from upstream source |
-| `user-instructions-kubes-cloud` | MkDocs-built static instructions site for kubes.cloud users, served by Caddy |
+| App                             | Description                                                                                       |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `kubectl-shell`                 | Minimal Alpine shell with `kubectl` for combining bash scripting with kubectl commands            |
+| `out-of-your-element`           | [out-of-your-element](https://git.shork.ch/mirrors/out-of-your-element) Matrix bridge for Discord |
+| `user-instructions-kubes-cloud` | MkDocs-built static instructions site for kubes.cloud users, served by Caddy                      |
 
 ## Published Images
 
@@ -26,8 +29,6 @@ Images are published to the APOCI registry at:
 registry.kubes.cloud/fhoekstra/<app>
 ```
 
-Every app is published with a `rolling` tag plus a `<version>-<sha>` tag (or `<build-date>-<sha>` for apps without an upstream version) so exact versions can be pinned.
-
 ## Building locally
 
 This repo uses [mise](https://mise.jdx.dev/) to manage tooling (just, jq). To build an image locally:
@@ -36,10 +37,3 @@ This repo uses [mise](https://mise.jdx.dev/) to manage tooling (just, jq). To bu
 mise install
 just local-build <app>
 ```
-
-## CI
-
-Forgejo Actions builds and publishes images on every push to `main` that touches `apps/**`, and builds (without pushing) on pull requests. The following repository secrets are expected:
-
-- `FORGEJO_TOKEN`: token used to check out the repository in workflows
-- `APOCI_REGISTRY_TOKEN`: token used to push images to `registry.kubes.cloud`
