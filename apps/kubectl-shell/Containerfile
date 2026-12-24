@@ -1,13 +1,13 @@
-FROM mirror.gcr.io/alpine:latest AS builder
-ARG kubectl_release=1.36.5
+FROM mirror.gcr.io/alpine:3.23 AS builder
+ARG VERSION=v1.36.5
 # TARGETARCH is automatically set by buildx (e.g. amd64, arm64, arm)
 ARG TARGETARCH
 RUN apk --no-cache add wget ca-certificates \
   && wget -O /usr/local/bin/kubectl \
-  "https://dl.k8s.io/v${kubectl_release}/bin/linux/${TARGETARCH}/kubectl" \
+  "https://dl.k8s.io/${VERSION}/bin/linux/${TARGETARCH}/kubectl" \
   && chmod +x /usr/local/bin/kubectl
 
-FROM mirror.gcr.io/alpine:latest
+FROM mirror.gcr.io/alpine:3.23
 RUN apk --no-cache add bash
 COPY --from=builder /usr/local/bin/kubectl /usr/local/bin/kubectl
 USER 1000:1000

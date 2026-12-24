@@ -1,4 +1,4 @@
-FROM python:3.13-alpine AS build
+FROM docker.io/library/python:3.13-alpine AS build
 WORKDIR /docs
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -6,7 +6,7 @@ COPY mkdocs.yml ./
 COPY docs/ ./docs/
 RUN mkdocs build --strict --site-dir /site
 
-FROM caddy:2-alpine
+FROM docker.io/library/caddy:2-alpine
 # Strip file capabilities from the caddy binary so it can run with
 # `capabilities: drop: ALL` in Kubernetes (ref: https://www.ayvazyan.net/2026/02/caddy/)
 RUN apk add --no-cache libcap-setcap && setcap -r /usr/bin/caddy && apk del libcap-setcap
@@ -21,6 +21,5 @@ ENV CADDY_ADMIN=off \
     XDG_DATA_HOME=/tmp \
     XDG_CONFIG_HOME=/tmp \
     HOME=/tmp
-LABEL org.opencontainers.image.source="https://github.com/fhoekstra/containers" \
-      org.opencontainers.image.description="kubes.cloud user instructions site"
+LABEL org.opencontainers.image.description="kubes.cloud user instructions site"
 CMD ["caddy", "file-server", "--listen", ":8080", "--root", "/srv"]
