@@ -50,6 +50,7 @@ target "image-all" {
   ]
   tags = [
     "${REGISTRY}/${APP}:rolling",
+    "${REGISTRY}/${APP}:${substr(VERSION, 0, 7)}",
     "${REGISTRY}/${APP}:${substr(VERSION, 0, 7)}-${substr(GIT_SHA, 0, 7)}"
   ]
 }
